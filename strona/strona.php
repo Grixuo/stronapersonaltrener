@@ -57,27 +57,28 @@ if (file_exists('opinie.txt')) {
     $opinie = nl2br($opinie);
 }
 
-// Pobrzemy listę treningów z bazy danych MySQL
+
 $lista_treningow = [];
 $blad_bazy = "";
-$polaczenie = mysqli_connect("localhost", "root", "", "trener"); // Połączenie z bazą danych
+$polaczenie = mysqli_connect("localhost", "root", "", "trener"); 
 if ($polaczenie) {
-    mysqli_query($polaczenie, "SET NAMES 'utf8'"); // Ustaw kodowanie na UTF-8 (wspiera polskie znaki)
-    $wynik = mysqli_query($polaczenie, "SELECT * FROM treningi"); // Pobierz wszystkie treningi
+    mysqli_query($polaczenie, "SET NAMES 'utf8'"); 
+    $wynik = mysqli_query($polaczenie, "SELECT * FROM treningi"); 
     if ($wynik) {
         while($row = mysqli_fetch_assoc($wynik)){
-            $lista_treningow[] = $row; // Dodaj trening do tablicy
+            $lista_treningow[] = $row; 
         }
     }
-    mysqli_close($polaczenie); // Zamknij połączenie z bazą
+    mysqli_close($polaczenie); 
 } else {
-    // Jeśli nie udało się połączyć — wyświetl informację z komunikatem błędu
+    
     $blad_bazy = "<p style='color:red;'><b>Błąd połączenia z bazą danych:</b> " . mysqli_connect_error() . "</p>";
 }
 
-// Przekaż wszystkie dane do pliku HTML (szablonu strony)
+
 include 'strona.html';
 ?>
+
 
 
 
