@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Personalny Trener | Start</title>
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #235ed9 40%, #193357 100%);
+            color: #222;
+        }
+        .centered-panel {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 6px 40px rgba(20,40,100,0.13);
+            max-width: 500px;
+            margin: 40px auto 24px auto;
+            padding: 34px 28px 24px 28px;
+        }
+        h1 {
+            color: #235ed9;
+            font-size: 2.2em;
+            margin-top: 0;
+            font-weight: 700;
+        }
+        h2 {
+            font-size: 1.35em;
+            color: #193357;
+        }
+        .welcome {
+            color: #27ae60;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        .licznik {
+            color: #235ed9;
+            font-weight: bold;
+            margin-bottom: 18px;
+            font-size: 1.1em;
+        }
+        form {
+            margin: 18px 0 17px 0;
+        }
+        input, textarea {
+            width: 98%;
+            margin-top: 7px;
+            padding: 10px;
+            border: 1px solid #b1b1bb; 
+            border-radius: 4px;
+            font-size: 1em;
+            margin-bottom: 14px;
+        }
+        input[type="submit"] {
+            background: #235ed9;
+            color: #fff;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(40,100,200,0.10);
+            transition: background 0.3s;
+        }
+        input[type="submit"]:hover {
+            background: #193357;
+        }
+        .oferta {
+            margin: 35px 0 30px 0;
+        }
+        .oferta-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #eef;
+        }
+        .opinions {
+            background: #f0f7ff;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 18px;
+            font-size: 0.98em;
+        }
+        .dostepne-treningi {
+            margin: 33px 0 30px 0;
+        }
+        .dostepne-treningi ul {
+            padding-left: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="centered-panel">
+        <?php if ($powitanie): ?>
+            <?= $powitanie ?>
+        <?php endif; ?>
+        
+        <?php if (isset($licznik)): ?>
+            <p class="licznik">Liczba Twoich wejść na tę stronę: <?= $licznik ?></p>
+        <?php endif; ?>
+        
+        <?php if (!$imie): ?>
+        <form method="post">
+            <label for="imie_klienta">Podaj imię:</label>
+            <input type="text" name="imie_klienta" id="imie_klienta" required>
+            <input type="submit" value="Start">
+        </form>
+        <?php endif; ?>
+
+        <h1>Twój Personalny Trener</h1>
+        <?php if ($blad_bazy): ?>
+            <?= $blad_bazy ?>
+        <?php endif; ?>
+        
+        <h2>O mnie</h2>
+        <p>Wiek: <?= $wiek ?><br>
+           Waga: <?= $waga ?> kg<br>
+           Specjalizacja: <?= $specjalizacja ?></p>
+
+        <div class="oferta">
+            <h2>Oferta</h2>
+            <?php foreach ($oferty as $o): ?>
+                <div class="oferta-item">
+                    <b><?= $o['title'] ?></b><br>
+                    <span><?= $o['description'] ?></span>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        
+        <div class="dostepne-treningi">
+            <h2>Dostępne treningi</h2>
+            <ul>
+            <?php if(empty($lista_treningow)): ?>
+                <li>Brak treningów w bazie.</li>
+            <?php else: ?>
+                <?php foreach ($lista_treningow as $tr): ?>
+                    <li><b><?= $tr['nazwa'] ?></b>: <?= $tr['opis'] ?></li>
+                <?php endforeach; ?>
+            <?php endif; ?>
+            </ul>
+        </div>
+
+        <h2>Dodaj opinię</h2>
+        <form method="post">
+            <textarea name="komentarz" rows="3" placeholder="Twoja opinia"></textarea>
+            <input type="submit" value="Wyślij">
+        </form>
+        <div class="opinions">
+            <?php if ($opinie): ?>
+                <?= $opinie ?>
+            <?php else: ?>
+                Brak opinii!
+            <?php endif; ?>
+        </div>
+    </div>
+</body>
+</html>
